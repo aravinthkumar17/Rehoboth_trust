@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Self-hosted fonts (@fontsource) — no runtime Google Fonts network call. */
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource/noto-sans-tamil/400.css";
+@import "@fontsource/noto-sans-tamil/500.css";
+@import "@fontsource/noto-sans-tamil/700.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans:
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Plus Jakarta Sans Variable", sans-serif;
+
+  /* Navy scale (primary) — from the Rehoboth Trust brand card */
+  --color-navy-50: #eef1f8;
+  --color-navy-100: #d2daec;
+  --color-navy-200: #a7b9da;
+  --color-navy-300: #7a93c2;
+  --color-navy-400: #4d6da8;
+  --color-navy-500: #2f4f86;
+  --color-navy-600: #1f3a68;
+  --color-navy-700: #152a4e;
+  --color-navy-800: #0e1e3a;
+  --color-navy-900: #0a1630;
+  --color-navy-950: #060e20;
+
+  /* Gold scale (accent / donate) — from the Rehoboth Trust brand card */
+  --color-gold-50: #fdf7e7;
+  --color-gold-100: #fbecc0;
+  --color-gold-200: #f6dd87;
+  --color-gold-300: #efc94e;
+  --color-gold-400: #e3b52a;
+  --color-gold-500: #cb9a16;
+  --color-gold-600: #a87d10;
+  --color-gold-700: #84630d;
+  --color-gold-800: #614709;
+  --color-gold-900: #413006;
+
+  --color-cream: #f7f8fb;
+  --color-charcoal: #141a2e;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-soft: 0 2px 10px -2px rgb(10 22 48 / 0.08);
+  --shadow-lifted: 0 24px 48px -12px rgb(10 22 48 / 0.22);
+}
+
+:root {
+  --background: #f7f8fb;
+  --foreground: #141a2e;
+  --card: #ffffff;
+  --card-foreground: #141a2e;
+  --popover: #ffffff;
+  --popover-foreground: #141a2e;
+  --primary: #0e1e3a;
+  --primary-foreground: #f7f8fb;
+  --secondary: #fbecc0;
+  --secondary-foreground: #141a2e;
+  --muted: #eef1f6;
+  --muted-foreground: #5b6372;
+  --accent: #cb9a16;
+  --accent-foreground: #141a2e;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #dee3ec;
+  --input: #dee3ec;
+  --ring: #cb9a16;
+  --chart-1: #152a4e;
+  --chart-2: #cb9a16;
+  --chart-3: #4d6da8;
+  --chart-4: #efc94e;
+  --chart-5: #0a1630;
+  --radius: 1rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #141a2e;
+  --sidebar-primary: #0e1e3a;
+  --sidebar-primary-foreground: #f7f8fb;
+  --sidebar-accent: #fbecc0;
+  --sidebar-accent-foreground: #141a2e;
+  --sidebar-border: #dee3ec;
+  --sidebar-ring: #4d6da8;
+}
+
+.dark {
+  --background: #060e20;
+  --foreground: #edeff5;
+  --card: #0a1630;
+  --card-foreground: #edeff5;
+  --popover: #0a1630;
+  --popover-foreground: #edeff5;
+  --primary: #e3b52a;
+  --primary-foreground: #060e20;
+  --secondary: #152a4e;
+  --secondary-foreground: #edeff5;
+  --muted: #0e1e3a;
+  --muted-foreground: #9aa6c0;
+  --accent: #e3b52a;
+  --accent-foreground: #060e20;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #152a4e;
+  --input: #152a4e;
+  --ring: #e3b52a;
+  --chart-1: #e3b52a;
+  --chart-2: #7a93c2;
+  --chart-3: #f6dd87;
+  --chart-4: #4d6da8;
+  --chart-5: #edeff5;
+  --sidebar: #0a1630;
+  --sidebar-foreground: #edeff5;
+  --sidebar-primary: #e3b52a;
+  --sidebar-primary-foreground: #060e20;
+  --sidebar-accent: #152a4e;
+  --sidebar-accent-foreground: #edeff5;
+  --sidebar-border: #152a4e;
+  --sidebar-ring: #e3b52a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    /* Lenis drives the scroll feel everywhere already — the native
+     * scrollbar is just visual noise on top of it. Scrolling (wheel,
+     * touch, keyboard, drag-select) still works exactly the same; only
+     * the bar itself doesn't draw. */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  html.lenis {
+    scroll-behavior: auto !important;
+  }
+  ::selection {
+    @apply bg-gold-300/60 text-navy-900;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  :lang(ta) {
+    font-family: var(--font-tamil);
+    line-height: 1.85;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .container-site {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  /* For horizontally-scrollable sliders (mobile card carousels) — native
+   * scroll/swipe stays, the scrollbar itself just doesn't draw. */
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

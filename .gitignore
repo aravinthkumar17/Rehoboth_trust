@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# env files
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+.next/
+out/
+coverage/
+
+# misc
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+.vercel
+
+# server log files (server/src/config/logger.ts writes here)
+logs/
