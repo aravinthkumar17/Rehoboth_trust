@@ -20,6 +20,10 @@ export const env = {
   jwtSecret: required("JWT_SECRET"),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "7d",
   logLevel: process.env.LOG_LEVEL ?? "info",
+  // Optional. Set to the shared parent domain (e.g. "rehobothtrust.org.in") when
+  // the site and API live on different subdomains, so the Next.js server on the
+  // site host can read the admin auth cookie the API sets.
+  cookieDomain: process.env.COOKIE_DOMAIN || undefined,
   // Optional: donations return 503 (not a boot-time failure) until these
   // are set, so the rest of the API keeps working without them.
   razorpayKeyId: process.env.RAZORPAY_KEY_ID,

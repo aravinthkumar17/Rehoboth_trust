@@ -29,6 +29,7 @@ export async function login(req: Request, res: Response) {
     httpOnly: true,
     secure: env.nodeEnv === "production",
     sameSite: "lax",
+    domain: env.cookieDomain,
     maxAge: COOKIE_MAX_AGE_MS,
   });
 
@@ -36,7 +37,7 @@ export async function login(req: Request, res: Response) {
 }
 
 export function logout(_req: Request, res: Response) {
-  res.clearCookie(AUTH_COOKIE_NAME);
+  res.clearCookie(AUTH_COOKIE_NAME, { domain: env.cookieDomain });
   res.status(204).end();
 }
 
