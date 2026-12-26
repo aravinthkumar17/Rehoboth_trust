@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Rehoboth Trust Website
 
 The website for Rehoboth Trust, a Tamil Nadu NGO founded by D. P. S.
@@ -1542,3 +1543,6 @@ host — cookies ignore port). At that point the cookie needs
 with third-party cookies blocked (Safari ITP, Chrome's phase-out) may still
 refuse it — the robust fix is routing `/api/*` through the same domain via a
 Vercel/Next.js rewrite or reverse proxy, not just a cookie flag change.
+=======
+# Rehoboth_trust
+>>>>>>> 93b4679c309215a5c209d8f458061b5f1d7d0800
