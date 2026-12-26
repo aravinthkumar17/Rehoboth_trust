@@ -14,7 +14,8 @@
     "lint": "npm run lint --workspace=client && npm run lint --workspace=server",
     "format": "prettier --write .",
     "build:all": "npm run build:client && npm run build:server",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "postinstall": "npm run build:server"
   },
   "devDependencies": {
     "husky": "^9.1.7",
