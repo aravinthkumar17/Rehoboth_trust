@@ -5,11 +5,6 @@ import {
   contact as enContact,
   social as enSocial,
 } from "@/content/site";
-import {
-  site as taSite,
-  founder as taFounder,
-  contact as taContact,
-} from "@/content/site.ta";
 
 export interface SiteSettingsLocaleContent {
   name: string;
@@ -51,7 +46,6 @@ export interface BankDetails {
 
 export interface SiteSettingsPayload {
   en: SiteSettingsLocaleContent;
-  ta: SiteSettingsLocaleContent;
   contact: SiteSettingsContact;
   social: SocialLink[];
   bankDetails: BankDetails;
@@ -74,8 +68,11 @@ interface FounderDict {
 }
 
 interface ContactDict {
-  address: { label: string };
-  secondaryAddress: { label: string };
+  address: { label: string; lines: string[] };
+  secondaryAddress: { label: string; lines: string[] };
+  phones: string[];
+  email: string;
+  whatsapp: string;
 }
 
 function toLocaleContent(
@@ -100,12 +97,9 @@ function toLocaleContent(
   };
 }
 
-// Reuses the static EN/TA content as the fallback if the API is unreachable
-// — same defensive pattern as the Razorpay/donation routes: the public site
-// keeps working, just without whatever an admin has since edited.
+// English-only static fallback used when the API is unreachable.
 const FALLBACK_SETTINGS: SiteSettingsPayload = {
   en: toLocaleContent(enSite, enFounder, enContact),
-  ta: toLocaleContent(taSite, taFounder, taContact),
   contact: {
     addressLines: [...enContact.address.lines],
     secondaryAddressLines: [...enContact.secondaryAddress.lines],
