@@ -6,18 +6,14 @@ import {
 } from "@/lib/site-settings";
 import type { Locale } from "@/i18n/config";
 
-// The merged shape every page/component reads instead of the static
-// Dictionary: identity/founder/contact/social/bankDetails are overlaid from
-// admin-edited settings, everything else (nav, pillars, legal pages, etc.)
-// stays the static per-locale content.
 export type Content = Dictionary & { bankDetails: BankDetails };
 
 export function mergeSiteSettings(
   dict: Dictionary,
   settings: SiteSettingsPayload,
-  locale: Locale
+  _locale: Locale
 ): Content {
-  const loc = settings[locale];
+  const loc = settings.en;
 
   return {
     ...dict,

@@ -23,9 +23,9 @@ export interface SiteSettingsLocaleContent {
 }
 
 export interface SiteSettingsContact {
-  addressLines: string[];
-  secondaryAddressLines: string[];
-  phones: string[];
+  addressLines: readonly string[];
+  secondaryAddressLines: readonly string[];
+  phones: readonly string[];
   email: string;
   whatsapp: string;
 }
@@ -47,7 +47,7 @@ export interface BankDetails {
 export interface SiteSettingsPayload {
   en: SiteSettingsLocaleContent;
   contact: SiteSettingsContact;
-  social: SocialLink[];
+  social: readonly SocialLink[];
   bankDetails: BankDetails;
 }
 
@@ -68,9 +68,9 @@ interface FounderDict {
 }
 
 interface ContactDict {
-  address: { label: string; lines: string[] };
-  secondaryAddress: { label: string; lines: string[] };
-  phones: string[];
+  address: { label: string; lines: readonly string[] };
+  secondaryAddress: { label: string; lines: readonly string[] };
+  phones: readonly string[];
   email: string;
   whatsapp: string;
 }
@@ -97,17 +97,16 @@ function toLocaleContent(
   };
 }
 
-// English-only static fallback used when the API is unreachable.
 const FALLBACK_SETTINGS: SiteSettingsPayload = {
   en: toLocaleContent(enSite, enFounder, enContact),
   contact: {
-    addressLines: [...enContact.address.lines],
-    secondaryAddressLines: [...enContact.secondaryAddress.lines],
-    phones: [...enContact.phones],
+    addressLines: enContact.address.lines,
+    secondaryAddressLines: enContact.secondaryAddress.lines,
+    phones: enContact.phones,
     email: enContact.email,
     whatsapp: enContact.whatsapp,
   },
-  social: [...enSocial],
+  social: enSocial,
   bankDetails: {
     accountName: "",
     accountNumber: "",
