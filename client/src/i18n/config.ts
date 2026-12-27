@@ -6,19 +6,18 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
-export function localeHref(locale: Locale, href: string): string {
+export function localeHref(_locale: Locale, href: string): string {
   if (/^(https?:|mailto:|tel:|#)/.test(href)) return href;
-  if (locales.some((l) => href === `/${l}` || href.startsWith(`/${l}/`))) return href;
-  return href === "/" ? `/${locale}` : `/${locale}${href}`;
+  return href.replace(/^\/en(?=\/|$)/, "") || "/";
 }
 
-export function pageAlternates(locale: Locale, path: string = "") {
-  const languages = { en: `/en${path}` } as Record<string, string>;
+export function pageAlternates(_locale: Locale, path: string = "") {
+  const canonical = path || "/";
   return {
-    canonical: `/${locale}${path}`,
+    canonical,
     languages: {
-      ...languages,
-      "x-default": `/${defaultLocale}${path}`,
+      en: canonical,
+      "x-default": canonical,
     },
   };
 }

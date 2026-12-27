@@ -1,11 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale } from "@/i18n/config";
 
+const CANONICAL_HOST = "rehobothtrust.org.in";
 const LOCALE_COOKIE = "NEXT_LOCALE";
 const PUBLIC_FILE = /\.[^/]+$/;
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (request.nextUrl.hostname === `www.${CANONICAL_HOST}`) {
+    const url = request.nextUrl.clone();
+    url.hostname = CANONICAL_HOST;
+    return NextResponse.redirect(url, 308);
+  }
 
   if (
     pathname.startsWith("/admin") ||
@@ -19,22 +26,12 @@ export function proxy(request: NextRequest) {
   const firstSegment = pathname.split("/")[1] ?? "";
   const rest = pathname.slice(firstSegment.length + 1) || "";
 
-  // Keep the locale prefix out of the browser address bar.
-  if (firstSegment === defaultLocale) {
+  if (firstSegment === defaultLocale || (firstSegment.length === 2 && !isLocale(firstSegment))) {
     const url = request.nextUrl.clone();
     url.pathname = rest || "/";
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(url, 308);
   }
 
-  // Unsupported locale paths, including /ta, use the equivalent root path.
-  if (firstSegment.length === 2 && !isLocale(firstSegment)) {
-    const url = request.nextUrl.clone();
-    url.pathname = rest || "/";
-    return NextResponse.redirect(url);
-  }
-
-  // Render the existing English route internally while keeping the public URL
-  // at the root domain without /en.
   const url = request.nextUrl.clone();
   url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
 
