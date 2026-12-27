@@ -1,11 +1,7 @@
 import * as en from "./site";
-import * as ta from "./site.ta";
 import type { Locale } from "@/i18n/config";
 
-// Widens the `as const` literal types in site.ts (e.g. the literal string
-// "Rehoboth Trust") down to their base types (string), so site.ts and
-// site.ta.ts — which share the same shape but different literal values —
-// both satisfy a single Dictionary type.
+// Widens the `as const` literal types in site.ts to their base types.
 type Widen<T> = T extends string
   ? string
   : T extends number
@@ -22,7 +18,7 @@ type Widen<T> = T extends string
 
 export type Dictionary = Widen<typeof en>;
 
-const dictionaries: Record<Locale, Dictionary> = { en, ta };
+const dictionaries: Record<Locale, Dictionary> = { en };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale] ?? dictionaries.en;

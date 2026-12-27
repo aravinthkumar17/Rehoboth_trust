@@ -1,4 +1,4 @@
-export const locales = ["en", "ta"] as const;
+export const locales = ["en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -20,13 +20,10 @@ export function localeHref(locale: Locale, href: string): string {
 
 /**
  * Builds a page's own canonical + hreflang `alternates` metadata. `path`
- * is locale-agnostic (e.g. "" for home, "/about") since every locale
- * shares the same path shape under `/[locale]`.
+ * is locale-agnostic (e.g. "" for home, "/about") under `/[locale]`.
  */
 export function pageAlternates(locale: Locale, path: string = "") {
-  const languages = Object.fromEntries(
-    locales.map((l) => [l, `/${l}${path}`])
-  ) as Record<Locale, string>;
+  const languages = { en: `/en${path}` } as Record<Locale, string>;
 
   return {
     canonical: `/${locale}${path}`,

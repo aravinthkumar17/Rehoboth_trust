@@ -22,12 +22,7 @@ export function proxy(request: NextRequest) {
   }
 
   const cookieLocale = request.cookies.get(LOCALE_COOKIE)?.value ?? "";
-  const acceptLanguage = request.headers.get("accept-language") ?? "";
-  const detected = isLocale(cookieLocale)
-    ? cookieLocale
-    : acceptLanguage.toLowerCase().includes("ta")
-      ? "ta"
-      : defaultLocale;
+  const detected = isLocale(cookieLocale) ? cookieLocale : defaultLocale;
 
   const url = request.nextUrl.clone();
   url.pathname = `/${detected}${pathname === "/" ? "" : pathname}`;
